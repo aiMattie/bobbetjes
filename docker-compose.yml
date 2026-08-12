@@ -1,0 +1,28 @@
+name: bobbetjes
+
+# Development dependencies only: Postgres for persistence.
+# Both services bind to 127.0.0.1 so a laptop on a shared network does not
+# expose an open database. POSTGRES_PASSWORD has no default — copy .env.example
+# to .env and set it before `docker compose up`.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bobbetjes-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-54370}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bobbetjes}
+      POSTGRES_USER: ${POSTGRES_USER:-bobbetjes}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bobbetjes} -d ${POSTGRES_DB:-bobbetjes}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

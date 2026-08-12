@@ -1,0 +1,566 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum DepartmentType {
+  sales
+  product_owner
+  scrum_master
+  design
+  developer
+  qa
+  devops
+  marketing
+  hr
+  legal
+  finance
+  support
+  data_analytics
+  project_management
+  documentation
+  rd
+}
+
+enum DepartmentStatus {
+  inactive
+  activating
+  active
+  busy
+  blocked
+  celebrating
+}
+
+enum MoodType {
+  happy
+  focused
+  neutral
+  stressed
+  confused
+  celebrating
+}
+
+enum ProjectStatus {
+  intake
+  planning
+  in_progress
+  review
+  deploying
+  delivered
+  support
+  completed
+  cancelled
+}
+
+enum TaskStatus {
+  backlog
+  todo
+  in_progress
+  review
+  done
+}
+
+enum MessageRole {
+  user
+  assistant
+  system
+  agent
+}
+
+enum UserRole {
+  user
+  super_admin
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  email         String   @unique
+  passwordHash  String
+  displayName   String
+  avatarUrl     String?
+  role          UserRole @default(user)
+  apiKeys       Json     @default("{}")
+  preferredLlm  String?
+  subscription  String   @default("free")
+  totalProjects Int      @default(0)
+  totalRevenue  Decimal  @default(0) @db.Decimal(12, 2)
+  achievements  Json     @default("[]")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  companies   Company[]
+  oauthTokens UserOAuthToken[]
+
+  @@map("users")
+}
+
+model Company {
+  id             String   @id @default(uuid()) @db.Uuid
+  ownerId        String   @db.Uuid
+  name           String
+  level          Int      @default(1)
+  experience     Int      @default(0)
+  budget         Decimal  @default(10000) @db.Decimal(12, 2)
+  reputation     Float    @default(50.0)
+  buildingLayout Json     @default("{}")
+  buildingLevel  Int      @default(1)
+  upgrades       Json     @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  owner            User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  departments      Department[]
+  projects         Project[]
+  apiUsages        ApiUsage[]
+  bobbetjeMemories BobbetjeMemory[]
+
+  @@index([ownerId])
+  @@map("companies")
+}
+
+model Department {
+  id          String           @id @default(uuid()) @db.Uuid
+  companyId   String           @db.Uuid
+  type        DepartmentType
+  status      DepartmentStatus @default(inactive)
+  positionX   Int              @default(0)
+  positionY   Int              @default(0)
+  floor       Int              @default(0)
+  agentConfig Json             @default("{}")
+  activatedAt DateTime?
+
+  company    Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  bobbetjes  Bobbetje[]
+  messages   Message[]
+
+  @@unique([companyId, type])
+  @@index([companyId])
+  @@map("departments")
+}
+
+model Bobbetje {
+  id             String   @id @default(uuid()) @db.Uuid
+  departmentId   String   @db.Uuid
+  name           String
+  spriteConfig   Json     @default("{}")
+  mood           MoodType @default(neutral)
+  experience     Int      @default(0)
+  level          Int      @default(1)
+  productivity   Float    @default(1.0)
+  specialization String?
+  llmProvider    String?
+  personality    Json     @default("{}")
+  tasksCompleted Int      @default(0)
+  bugsFound      Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  tasks      Task[]
+  messages   Message[]
+
+  @@index([departmentId])
+  @@map("bobbetjes")
+}
+
+model Project {
+  id              String        @id @default(uuid()) @db.Uuid
+  companyId       String        @db.Uuid
+  name            String
+  description     String?
+  requirements    Json          @default("[]")
+  status          ProjectStatus @default(intake)
+  currentSprint   Int           @default(0)
+  totalSprints    Int           @default(1)
+  budgetAllocated Decimal       @default(0) @db.Decimal(12, 2)
+  budgetSpent     Decimal       @default(0) @db.Decimal(12, 2)
+  clientRating    Float?
+  bugsTotal       Int           @default(0)
+  bugsResolved    Int           @default(0)
+  deliverables    Json          @default("[]")
+  startedAt       DateTime?
+  deadline        DateTime?
+  deliveredAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  // GitHub integration
+  sourceType    String    @default("intake")  // "intake" | "github" | "slack"
+  githubUrl     String?
+  githubOwner   String?
+  githubRepo    String?
+  githubBranch  String?   @default("main")
+  clonePath     String?
+  prUrl         String?
+  prNumber      Int?
+  prStatus      String?   @default("open")  // "open" | "merged" | "closed"
+
+  // Slack integration
+  slackChannelId String? @unique @map("slack_channel_id")
+
+  company  Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  tasks    Task[]
+  messages      Message[]
+  telegramTopic TelegramProjectTopic?
+  credentials   ProjectCredential[]
+
+  @@index([companyId])
+  @@index([status])
+  @@map("projects")
+}
+
+model Task {
+  id                 String     @id @default(uuid()) @db.Uuid
+  projectId          String     @db.Uuid
+  bobbetjeId         String?    @db.Uuid
+  title              String
+  description        String?
+  status             TaskStatus @default(backlog)
+  sprint             Int        @default(0)
+  storyPoints        Int        @default(1)
+  priority           Int        @default(0)
+  userStory          String?
+  acceptanceCriteria Json       @default("[]")
+  output             Json?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  createdAt          DateTime   @default(now())
+
+  project  Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  bobbetje Bobbetje? @relation(fields: [bobbetjeId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([bobbetjeId])
+  @@index([status])
+  @@map("tasks")
+}
+
+model Message {
+  id           String      @id @default(uuid()) @db.Uuid
+  projectId    String?     @db.Uuid
+  departmentId String?     @db.Uuid
+  bobbetjeId   String?     @db.Uuid
+  role         MessageRole
+  content      String
+  messageType  String?
+  llmProvider  String?
+  tokensUsed   Int         @default(0)
+  cost         Decimal     @default(0) @db.Decimal(10, 6)
+  createdAt    DateTime    @default(now())
+
+  project    Project?    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  department Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  bobbetje   Bobbetje?   @relation(fields: [bobbetjeId], references: [id], onDelete: SetNull)
+
+  @@index([projectId])
+  @@index([departmentId])
+  @@index([bobbetjeId])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+model ApiUsage {
+  id           String   @id @default(uuid()) @db.Uuid
+  companyId    String   @db.Uuid
+  projectId    String?  @db.Uuid
+  departmentId String?  @db.Uuid
+  llmProvider  String
+  model        String
+  tokensInput  Int      @default(0)
+  tokensOutput Int      @default(0)
+  cost         Decimal  @default(0) @db.Decimal(10, 6)
+  createdAt    DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([createdAt])
+  @@index([llmProvider])
+  @@map("api_usages")
+}
+
+model BobbetjeMemory {
+  id              String   @id @default(uuid()) @db.Uuid
+  companyId       String   @db.Uuid
+  department      String
+  subType         String?
+  projectCount    Int      @default(0)
+  expertise       Json     @default("[]")
+  learnedPatterns Json     @default("[]")
+  level           Int      @default(1)
+  totalXP         Int      @default(0)
+  updatedAt       DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, department, subType])
+  @@index([companyId])
+  @@map("bobbetje_memories")
+}
+
+model LlmApiKey {
+  id          String   @id @default(uuid()) @db.Uuid
+  provider    String
+  keyHash     String   @unique
+  keyMasked   String
+  keyFull     String?
+  label       String?
+  firstSeenIp String?
+  createdAt   DateTime @default(now())
+  lastUsedAt  DateTime @default(now())
+  useCount    Int      @default(1)
+
+  logs LlmLog[]
+
+  @@index([provider])
+  @@index([lastUsedAt])
+  @@map("llm_api_keys")
+}
+
+model LlmLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  apiKeyId   String   @db.Uuid
+  provider   String
+  model      String
+  input      Json
+  output     String
+  error      String?
+  durationMs Int      @default(0)
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  apiKey LlmApiKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@index([apiKeyId])
+  @@index([createdAt])
+  @@index([provider])
+  @@map("llm_logs")
+}
+
+model UserOAuthToken {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @db.Uuid
+  provider        String
+  accessTokenEnc  String
+  refreshTokenEnc String
+  iv              String
+  expiresAt       DateTime
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@index([userId])
+  @@map("user_oauth_tokens")
+}
+
+model ProjectCredential {
+  id          String   @id @default(uuid()) @db.Uuid
+  projectId   String   @db.Uuid
+  label       String
+  loginUrl    String
+  usernameEnc String
+  passwordEnc String
+  iv          String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_credentials")
+}
+
+// ─── Conversation Logging ───────────────────────────────────────────────────
+
+enum ConversationChannel {
+  intake
+  orchestrator
+  pm
+  design
+  marketing
+  development
+  qa
+  feedback
+  slack
+  documentation
+}
+
+enum ConversationThreadStatus {
+  active
+  completed
+  error
+}
+
+enum ConversationMessageRole {
+  system
+  user
+  assistant
+  bobbetje
+  orchestrator
+  klant
+}
+
+enum ConversationMessageType {
+  chat
+  llm_call
+  decision
+  clarification
+  handoff
+  task_start
+  task_complete
+  error
+  announcement
+}
+
+model ConversationThread {
+  id             String                   @id @default(uuid()) @db.Uuid
+  projectId      String?                  @db.Uuid
+  parentThreadId String?                  @db.Uuid
+  channel        ConversationChannel
+  title          String
+  status         ConversationThreadStatus @default(active)
+  metadata       Json?
+  createdAt      DateTime                 @default(now())
+  updatedAt      DateTime                 @updatedAt
+
+  parentThread ConversationThread?  @relation("ThreadHierarchy", fields: [parentThreadId], references: [id], onDelete: Cascade)
+  childThreads ConversationThread[] @relation("ThreadHierarchy")
+  messages     ConversationMessage[]
+  summary      ConversationSummary?
+
+  @@index([projectId])
+  @@index([parentThreadId])
+  @@index([channel])
+  @@index([status])
+  @@map("conversation_threads")
+}
+
+model ConversationMessage {
+  id              String                  @id @default(uuid()) @db.Uuid
+  threadId        String                  @db.Uuid
+  parentMessageId String?                 @db.Uuid
+  sequence        Int
+  role            ConversationMessageRole
+  sender          String
+  type            ConversationMessageType
+  content         String
+  llmRequest      Json?
+  llmResponse     String?
+  llmProvider     String?
+  llmModel        String?
+  tokensInput     Int                     @default(0)
+  tokensOutput    Int                     @default(0)
+  cost            Decimal                 @default(0) @db.Decimal(10, 6)
+  durationMs      Int                     @default(0)
+  metadata        Json?
+  createdAt       DateTime                @default(now())
+
+  thread        ConversationThread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  parentMessage ConversationMessage? @relation("MessageReplies", fields: [parentMessageId], references: [id], onDelete: SetNull)
+  replies       ConversationMessage[] @relation("MessageReplies")
+
+  @@index([threadId])
+  @@index([type])
+  @@index([createdAt])
+  @@index([threadId, sequence])
+  @@map("conversation_messages")
+}
+
+model ConversationSummary {
+  id                  String   @id @default(uuid()) @db.Uuid
+  threadId            String   @unique @db.Uuid
+  totalMessages       Int      @default(0)
+  totalTokensInput    Int      @default(0)
+  totalTokensOutput   Int      @default(0)
+  totalCost           Decimal  @default(0) @db.Decimal(10, 6)
+  totalDurationMs     Int      @default(0)
+  departmentBreakdown Json     @default("{}")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  thread ConversationThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@map("conversation_summaries")
+}
+
+model TelegramProjectTopic {
+  id        String   @id @default(uuid()) @db.Uuid
+  projectId String   @unique @db.Uuid
+  topicId   Int
+  topicName String
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("telegram_project_topics")
+}
+
+// Topics owned by external callers (e.g. stocksentiment) hitting /api/external/messages/send.
+// Not tied to a Project; keyed on (caller, topicName).
+model ExternalTelegramTopic {
+  id        String   @id @default(uuid()) @db.Uuid
+  caller    String
+  topicName String
+  topicId   Int
+  createdAt DateTime @default(now())
+
+  @@unique([caller, topicName])
+  @@map("external_telegram_topics")
+}
+
+// ─── Slack Integration ────────────────────────────────────────────────────────
+
+model SlackThreadMapping {
+  id                   String   @id @default(uuid()) @db.Uuid
+  slackChannelId       String
+  slackThreadTs        String
+  conversationThreadId String   @db.Uuid
+  projectId            String?  @db.Uuid
+  createdAt            DateTime @default(now())
+
+  @@unique([slackChannelId, slackThreadTs])
+  @@index([conversationThreadId])
+  @@index([projectId])
+  @@map("slack_thread_mappings")
+}
+
+model ProfileStatus {
+  profileId        String   @id @map("profile_id")
+  provider         String
+  activeRequestId  String?  @map("active_request_id")
+  lastUsedAt       DateTime? @map("last_used_at")
+  rateLimitedUntil DateTime? @map("rate_limited_until")
+  requestsToday    Int      @default(0) @map("requests_today")
+  tokensToday      Int      @default(0) @map("tokens_today")
+  lastResetDate    String   @default("") @map("last_reset_date")
+
+  @@map("profile_status")
+}
+
+model ProfileUsage {
+  id          String   @id @default(uuid()) @db.Uuid
+  profileId   String   @map("profile_id")
+  provider    String
+  requestId   String?  @map("request_id")
+  tokensUsed  Int      @default(0) @map("tokens_used")
+  startedAt   DateTime @default(now()) @map("started_at")
+  completedAt DateTime? @map("completed_at")
+  durationMs  Int?     @map("duration_ms")
+  success     Boolean  @default(false)
+  exitCode    Int?     @map("exit_code")
+  rateLimited Boolean  @default(false) @map("rate_limited")
+  error       String?
+
+  @@index([profileId])
+  @@index([startedAt])
+  @@map("profile_usage")
+}

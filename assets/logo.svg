@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120">
+  <rect width="400" height="120" fill="#FFF5E6" rx="16"/>
+  <!-- Stars -->
+  <text x="20" y="35" font-size="20" fill="#FFD700">★</text>
+  <text x="370" y="35" font-size="20" fill="#FF6B9D">★</text>
+  <text x="50" y="105" font-size="14" fill="#7C3AED">★</text>
+  <text x="345" y="105" font-size="14" fill="#10A37F">★</text>
+  <text x="185" y="18" font-size="12" fill="#FF6B9D">★</text>
+  <!-- Pixel bobbetje icon -->
+  <rect x="60" y="38" width="8" height="8" fill="#FF6B9D"/>
+  <rect x="68" y="38" width="8" height="8" fill="#FF6B9D"/>
+  <rect x="52" y="46" width="8" height="8" fill="#FF6B9D"/>
+  <rect x="60" y="46" width="8" height="8" fill="#FFADCC"/>
+  <rect x="68" y="46" width="8" height="8" fill="#FFADCC"/>
+  <rect x="76" y="46" width="8" height="8" fill="#FF6B9D"/>
+  <rect x="52" y="54" width="8" height="8" fill="#FFADCC"/>
+  <rect x="60" y="54" width="4" height="4" fill="#2C3E50"/>
+  <rect x="68" y="54" width="8" height="8" fill="#FFADCC"/>
+  <rect x="72" y="54" width="4" height="4" fill="#2C3E50"/>
+  <rect x="76" y="54" width="8" height="8" fill="#FFADCC"/>
+  <rect x="56" y="62" width="8" height="8" fill="#FFADCC"/>
+  <rect x="64" y="62" width="8" height="4" fill="#FF6B9D"/>
+  <rect x="72" y="62" width="8" height="8" fill="#FFADCC"/>
+  <rect x="56" y="70" width="8" height="8" fill="#7C3AED"/>
+  <rect x="64" y="70" width="8" height="8" fill="#7C3AED"/>
+  <rect x="72" y="70" width="8" height="8" fill="#7C3AED"/>
+  <rect x="56" y="78" width="8" height="8" fill="#7C3AED"/>
+  <rect x="64" y="78" width="8" height="8" fill="#7C3AED"/>
+  <rect x="72" y="78" width="8" height="8" fill="#7C3AED"/>
+  <!-- Title -->
+  <text x="105" y="72" font-family="monospace" font-size="42" font-weight="bold" fill="#7C3AED" letter-spacing="3">BOBBETJES</text>
+  <text x="108" y="95" font-family="monospace" font-size="13" fill="#FF6B9D" letter-spacing="2">★ 8-BIT AI DIRECTOR SIM ★</text>
+</svg>

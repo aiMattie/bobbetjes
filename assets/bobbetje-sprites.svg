@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280">
+  <rect width="800" height="280" fill="#FFFCF5" rx="12"/>
+  <text x="400" y="30" font-family="monospace" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ BOBBETJE SPRITE DESIGN ★</text>
+  <text x="15" y="25" font-size="12" fill="#FFD700">★</text>
+  <text x="780" y="25" font-size="12" fill="#FF6B9D">★</text>
+
+  <!-- Sales Bobbetje -->
+  <g transform="translate(50, 50)">
+    <!-- Hair -->
+    <rect x="8" y="0" width="8" height="8" fill="#FF6B9D"/>
+    <rect x="16" y="0" width="8" height="8" fill="#FF6B9D"/>
+    <rect x="0" y="8" width="8" height="8" fill="#FF6B9D"/>
+    <rect x="24" y="8" width="8" height="8" fill="#FF6B9D"/>
+    <!-- Face -->
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <!-- Eyes -->
+    <rect x="10" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="18" y="10" width="4" height="4" fill="#2C3E50"/>
+    <!-- Mouth -->
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <!-- Body -->
+    <rect x="4" y="20" width="8" height="16" fill="#FF6B9D"/>
+    <rect x="12" y="20" width="8" height="16" fill="#FF6B9D"/>
+    <rect x="20" y="20" width="8" height="16" fill="#FF6B9D"/>
+    <!-- Legs -->
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <!-- Shoes -->
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Chat icon -->
+    <rect x="30" y="5" width="18" height="12" fill="white" rx="3" stroke="#FF6B9D" stroke-width="1"/>
+    <text x="39" y="14" font-family="monospace" font-size="7" fill="#FF6B9D" text-anchor="middle">💬</text>
+  </g>
+  <text x="80" y="115" font-family="monospace" font-size="9" fill="#FF6B9D" text-anchor="middle" font-weight="bold">Sales</text>
+  <text x="80" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Intake Agent</text>
+
+  <!-- Developer Bobbetje -->
+  <g transform="translate(170, 50)">
+    <rect x="8" y="0" width="8" height="8" fill="#7C3AED"/>
+    <rect x="16" y="0" width="8" height="8" fill="#7C3AED"/>
+    <rect x="0" y="8" width="8" height="8" fill="#7C3AED"/>
+    <rect x="24" y="8" width="8" height="8" fill="#7C3AED"/>
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <!-- Glasses -->
+    <rect x="8" y="9" width="7" height="5" fill="none" stroke="#2C3E50" stroke-width="1"/>
+    <rect x="17" y="9" width="7" height="5" fill="none" stroke="#2C3E50" stroke-width="1"/>
+    <rect x="10" y="10" width="3" height="3" fill="#4ECDC4"/>
+    <rect x="19" y="10" width="3" height="3" fill="#4ECDC4"/>
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <rect x="4" y="20" width="8" height="16" fill="#7C3AED"/>
+    <rect x="12" y="20" width="8" height="16" fill="#7C3AED"/>
+    <rect x="20" y="20" width="8" height="16" fill="#7C3AED"/>
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Laptop -->
+    <rect x="30" y="25" width="16" height="10" fill="#2C3E50" rx="1"/>
+    <rect x="31" y="26" width="14" height="7" fill="#00D4AA"/>
+    <text x="38" y="32" font-family="monospace" font-size="5" fill="#2C3E50" text-anchor="middle">&lt;/&gt;</text>
+  </g>
+  <text x="200" y="115" font-family="monospace" font-size="9" fill="#7C3AED" text-anchor="middle" font-weight="bold">Developer</text>
+  <text x="200" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Code Agent</text>
+
+  <!-- QA Bobbetje -->
+  <g transform="translate(290, 50)">
+    <rect x="8" y="0" width="8" height="8" fill="#00D4AA"/>
+    <rect x="16" y="0" width="8" height="8" fill="#00D4AA"/>
+    <rect x="0" y="8" width="8" height="8" fill="#00D4AA"/>
+    <rect x="24" y="8" width="8" height="8" fill="#00D4AA"/>
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="10" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="18" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <rect x="4" y="20" width="8" height="16" fill="#00D4AA"/>
+    <rect x="12" y="20" width="8" height="16" fill="#00D4AA"/>
+    <rect x="20" y="20" width="8" height="16" fill="#00D4AA"/>
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Magnifying glass -->
+    <circle cx="40" cy="15" r="7" fill="none" stroke="#00D4AA" stroke-width="2"/>
+    <line x1="45" y1="20" x2="50" y2="25" stroke="#00D4AA" stroke-width="2"/>
+  </g>
+  <text x="320" y="115" font-family="monospace" font-size="9" fill="#00D4AA" text-anchor="middle" font-weight="bold">QA Tester</text>
+  <text x="320" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Test Agent</text>
+
+  <!-- Designer Bobbetje -->
+  <g transform="translate(410, 50)">
+    <rect x="8" y="0" width="8" height="8" fill="#FF8C42"/>
+    <rect x="16" y="0" width="8" height="8" fill="#FF8C42"/>
+    <rect x="0" y="4" width="8" height="8" fill="#FF8C42"/>
+    <rect x="24" y="4" width="8" height="8" fill="#FF8C42"/>
+    <rect x="0" y="0" width="8" height="4" fill="#FF8C42"/>
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="10" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="18" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <rect x="4" y="20" width="8" height="16" fill="#FF8C42"/>
+    <rect x="12" y="20" width="8" height="16" fill="#FF8C42"/>
+    <rect x="20" y="20" width="8" height="16" fill="#FF8C42"/>
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Palette -->
+    <circle cx="40" cy="18" r="8" fill="#FFD700"/>
+    <circle cx="37" cy="15" r="2" fill="#FF6B9D"/>
+    <circle cx="43" cy="15" r="2" fill="#7C3AED"/>
+    <circle cx="40" cy="21" r="2" fill="#4ECDC4"/>
+  </g>
+  <text x="440" y="115" font-family="monospace" font-size="9" fill="#FF8C42" text-anchor="middle" font-weight="bold">Designer</text>
+  <text x="440" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Design Agent</text>
+
+  <!-- Finance Bobbetje -->
+  <g transform="translate(530, 50)">
+    <rect x="8" y="0" width="8" height="8" fill="#F39C12"/>
+    <rect x="16" y="0" width="8" height="8" fill="#F39C12"/>
+    <rect x="0" y="8" width="8" height="8" fill="#F39C12"/>
+    <rect x="24" y="8" width="8" height="8" fill="#F39C12"/>
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="10" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="18" y="10" width="4" height="4" fill="#2C3E50"/>
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <rect x="4" y="20" width="8" height="16" fill="#F39C12"/>
+    <rect x="12" y="20" width="8" height="16" fill="#F39C12"/>
+    <rect x="20" y="20" width="8" height="16" fill="#F39C12"/>
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Euro sign -->
+    <circle cx="40" cy="15" r="9" fill="#FFD700"/>
+    <text x="40" y="19" font-family="monospace" font-size="12" fill="#2C3E50" text-anchor="middle" font-weight="bold">€</text>
+  </g>
+  <text x="560" y="115" font-family="monospace" font-size="9" fill="#F39C12" text-anchor="middle" font-weight="bold">Finance</text>
+  <text x="560" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Finance Agent</text>
+
+  <!-- DevOps Bobbetje -->
+  <g transform="translate(650, 50)">
+    <rect x="8" y="0" width="8" height="8" fill="#2C3E50"/>
+    <rect x="16" y="0" width="8" height="8" fill="#2C3E50"/>
+    <rect x="0" y="8" width="8" height="8" fill="#2C3E50"/>
+    <rect x="24" y="8" width="8" height="8" fill="#2C3E50"/>
+    <rect x="8" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="16" y="8" width="8" height="8" fill="#FFCCAA"/>
+    <rect x="10" y="10" width="4" height="4" fill="#4ECDC4"/>
+    <rect x="18" y="10" width="4" height="4" fill="#4ECDC4"/>
+    <rect x="12" y="18" width="8" height="2" fill="#FF6B9D"/>
+    <rect x="4" y="20" width="8" height="16" fill="#2C3E50"/>
+    <rect x="12" y="20" width="8" height="16" fill="#2C3E50"/>
+    <rect x="20" y="20" width="8" height="16" fill="#2C3E50"/>
+    <rect x="8" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="18" y="36" width="6" height="10" fill="#FFCCAA"/>
+    <rect x="6" y="46" width="8" height="4" fill="#2C3E50"/>
+    <rect x="18" y="46" width="8" height="4" fill="#2C3E50"/>
+    <!-- Server -->
+    <rect x="32" y="10" width="16" height="20" fill="#34495E" rx="2"/>
+    <rect x="34" y="13" width="4" height="2" fill="#2ECC71"/>
+    <rect x="34" y="18" width="4" height="2" fill="#F39C12"/>
+    <rect x="34" y="23" width="4" height="2" fill="#2ECC71"/>
+  </g>
+  <text x="680" y="115" font-family="monospace" font-size="9" fill="#2C3E50" text-anchor="middle" font-weight="bold">DevOps</text>
+  <text x="680" y="128" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">Deploy Agent</text>
+
+  <!-- Mood indicators explanation -->
+  <rect x="50" y="150" width="700" height="110" fill="white" rx="8" stroke="#FFD700" stroke-width="2"/>
+  <text x="400" y="172" font-family="monospace" font-size="11" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ MOOD INDICATOREN ★</text>
+
+  <!-- Happy -->
+  <rect x="80" y="185" width="80" height="60" fill="#D5F5E3" rx="6"/>
+  <text x="120" y="210" font-size="20" text-anchor="middle">😊</text>
+  <text x="120" y="233" font-family="monospace" font-size="9" fill="#2ECC71" text-anchor="middle" font-weight="bold">BLIJ</text>
+  <text x="120" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">+20% productief</text>
+
+  <!-- Focused -->
+  <rect x="190" y="185" width="80" height="60" fill="#D6EAF8" rx="6"/>
+  <text x="230" y="210" font-size="20" text-anchor="middle">🤓</text>
+  <text x="230" y="233" font-family="monospace" font-size="9" fill="#3498DB" text-anchor="middle" font-weight="bold">GEFOCUST</text>
+  <text x="230" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">+10% kwaliteit</text>
+
+  <!-- Neutral -->
+  <rect x="300" y="185" width="80" height="60" fill="#F2F3F4" rx="6"/>
+  <text x="340" y="210" font-size="20" text-anchor="middle">😐</text>
+  <text x="340" y="233" font-family="monospace" font-size="9" fill="#7F8C8D" text-anchor="middle" font-weight="bold">NEUTRAAL</text>
+  <text x="340" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">basis stats</text>
+
+  <!-- Stressed -->
+  <rect x="410" y="185" width="80" height="60" fill="#FEF9E7" rx="6"/>
+  <text x="450" y="210" font-size="20" text-anchor="middle">😰</text>
+  <text x="450" y="233" font-family="monospace" font-size="9" fill="#F39C12" text-anchor="middle" font-weight="bold">GESTREST</text>
+  <text x="450" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">-15% speed</text>
+
+  <!-- Confused -->
+  <rect x="520" y="185" width="80" height="60" fill="#FADBD8" rx="6"/>
+  <text x="560" y="210" font-size="20" text-anchor="middle">😵</text>
+  <text x="560" y="233" font-family="monospace" font-size="9" fill="#E74C3C" text-anchor="middle" font-weight="bold">VERWARD</text>
+  <text x="560" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">GEBLOKKEERD</text>
+
+  <!-- Celebrating -->
+  <rect x="630" y="185" width="80" height="60" fill="#F5EEF8" rx="6"/>
+  <text x="670" y="210" font-size="20" text-anchor="middle">🎉</text>
+  <text x="670" y="233" font-family="monospace" font-size="9" fill="#9B59B6" text-anchor="middle" font-weight="bold">FEEST!</text>
+  <text x="670" y="243" font-family="monospace" font-size="7" fill="#7F8C8D" text-anchor="middle">taak klaar!</text>
+</svg>

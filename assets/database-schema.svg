@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#FFFCF5" rx="12"/>
+  <text x="450" y="32" font-family="monospace" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ DATABASE SCHEMA (PostgreSQL) ★</text>
+  <text x="15" y="25" font-size="12" fill="#FFD700">★</text>
+  <text x="878" y="25" font-size="12" fill="#FF6B9D">★</text>
+
+  <!-- users table -->
+  <rect x="30" y="55" width="200" height="170" fill="white" rx="6" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="30" y="55" width="200" height="25" fill="#7C3AED" rx="6"/>
+  <rect x="30" y="73" width="200" height="7" fill="#7C3AED"/>
+  <text x="130" y="73" font-family="monospace" font-size="11" fill="white" text-anchor="middle" font-weight="bold">★ users</text>
+  <text x="40" y="100" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="40" y="115" font-family="monospace" font-size="9" fill="#2C3E50">   email VARCHAR</text>
+  <text x="40" y="130" font-family="monospace" font-size="9" fill="#2C3E50">   display_name VARCHAR</text>
+  <text x="40" y="145" font-family="monospace" font-size="9" fill="#2C3E50">   avatar_url TEXT</text>
+  <text x="40" y="160" font-family="monospace" font-size="9" fill="#2C3E50">   api_keys JSONB</text>
+  <text x="40" y="175" font-family="monospace" font-size="9" fill="#2C3E50">   subscription_tier ENUM</text>
+  <text x="40" y="190" font-family="monospace" font-size="9" fill="#2C3E50">   created_at TIMESTAMP</text>
+  <text x="40" y="205" font-family="monospace" font-size="9" fill="#2C3E50">   settings JSONB</text>
+
+  <!-- companies table -->
+  <rect x="30" y="250" width="200" height="155" fill="white" rx="6" stroke="#FF6B9D" stroke-width="2"/>
+  <rect x="30" y="250" width="200" height="25" fill="#FF6B9D" rx="6"/>
+  <rect x="30" y="268" width="200" height="7" fill="#FF6B9D"/>
+  <text x="130" y="268" font-family="monospace" font-size="11" fill="white" text-anchor="middle" font-weight="bold">★ companies</text>
+  <text x="40" y="295" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="40" y="310" font-family="monospace" font-size="9" fill="#4285F4">FK owner_id → users</text>
+  <text x="40" y="325" font-family="monospace" font-size="9" fill="#2C3E50">   name VARCHAR</text>
+  <text x="40" y="340" font-family="monospace" font-size="9" fill="#2C3E50">   level INTEGER</text>
+  <text x="40" y="355" font-family="monospace" font-size="9" fill="#2C3E50">   budget DECIMAL</text>
+  <text x="40" y="370" font-family="monospace" font-size="9" fill="#2C3E50">   reputation FLOAT</text>
+  <text x="40" y="385" font-family="monospace" font-size="9" fill="#2C3E50">   building_layout JSONB</text>
+
+  <!-- departments table -->
+  <rect x="280" y="55" width="210" height="175" fill="white" rx="6" stroke="#4ECDC4" stroke-width="2"/>
+  <rect x="280" y="55" width="210" height="25" fill="#4ECDC4" rx="6"/>
+  <rect x="280" y="73" width="210" height="7" fill="#4ECDC4"/>
+  <text x="385" y="73" font-family="monospace" font-size="11" fill="white" text-anchor="middle" font-weight="bold">★ departments</text>
+  <text x="290" y="100" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="290" y="115" font-family="monospace" font-size="9" fill="#4285F4">FK company_id → companies</text>
+  <text x="290" y="130" font-family="monospace" font-size="9" fill="#2C3E50">   type ENUM</text>
+  <text x="290" y="145" font-family="monospace" font-size="9" fill="#2C3E50">   status ENUM</text>
+  <text x="290" y="160" font-family="monospace" font-size="9" fill="#2C3E50">   position_x INTEGER</text>
+  <text x="290" y="175" font-family="monospace" font-size="9" fill="#2C3E50">   position_y INTEGER</text>
+  <text x="290" y="190" font-family="monospace" font-size="9" fill="#2C3E50">   agent_config JSONB</text>
+  <text x="290" y="205" font-family="monospace" font-size="9" fill="#2C3E50">   activated_at TIMESTAMP</text>
+
+  <!-- bobbetjes table -->
+  <rect x="280" y="255" width="210" height="205" fill="white" rx="6" stroke="#FFD700" stroke-width="2"/>
+  <rect x="280" y="255" width="210" height="25" fill="#FFD700" rx="6"/>
+  <rect x="280" y="273" width="210" height="7" fill="#FFD700"/>
+  <text x="385" y="273" font-family="monospace" font-size="11" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ bobbetjes</text>
+  <text x="290" y="300" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="290" y="315" font-family="monospace" font-size="9" fill="#4285F4">FK department_id → depts</text>
+  <text x="290" y="330" font-family="monospace" font-size="9" fill="#2C3E50">   name VARCHAR</text>
+  <text x="290" y="345" font-family="monospace" font-size="9" fill="#2C3E50">   sprite_config JSONB</text>
+  <text x="290" y="360" font-family="monospace" font-size="9" fill="#2C3E50">   mood ENUM</text>
+  <text x="290" y="375" font-family="monospace" font-size="9" fill="#2C3E50">   experience INTEGER</text>
+  <text x="290" y="390" font-family="monospace" font-size="9" fill="#2C3E50">   specialization VARCHAR</text>
+  <text x="290" y="405" font-family="monospace" font-size="9" fill="#2C3E50">   personality JSONB</text>
+  <text x="290" y="420" font-family="monospace" font-size="9" fill="#2C3E50">   llm_provider ENUM</text>
+  <text x="290" y="435" font-family="monospace" font-size="9" fill="#2C3E50">   productivity FLOAT</text>
+
+  <!-- projects table -->
+  <rect x="550" y="55" width="210" height="205" fill="white" rx="6" stroke="#FF8C42" stroke-width="2"/>
+  <rect x="550" y="55" width="210" height="25" fill="#FF8C42" rx="6"/>
+  <rect x="550" y="73" width="210" height="7" fill="#FF8C42"/>
+  <text x="655" y="73" font-family="monospace" font-size="11" fill="white" text-anchor="middle" font-weight="bold">★ projects</text>
+  <text x="560" y="100" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="560" y="115" font-family="monospace" font-size="9" fill="#4285F4">FK company_id → companies</text>
+  <text x="560" y="130" font-family="monospace" font-size="9" fill="#2C3E50">   name VARCHAR</text>
+  <text x="560" y="145" font-family="monospace" font-size="9" fill="#2C3E50">   description TEXT</text>
+  <text x="560" y="160" font-family="monospace" font-size="9" fill="#2C3E50">   status ENUM</text>
+  <text x="560" y="175" font-family="monospace" font-size="9" fill="#2C3E50">   requirements JSONB</text>
+  <text x="560" y="190" font-family="monospace" font-size="9" fill="#2C3E50">   budget_allocated DECIMAL</text>
+  <text x="560" y="205" font-family="monospace" font-size="9" fill="#2C3E50">   budget_spent DECIMAL</text>
+  <text x="560" y="220" font-family="monospace" font-size="9" fill="#2C3E50">   client_rating FLOAT</text>
+  <text x="560" y="235" font-family="monospace" font-size="9" fill="#2C3E50">   deliverables JSONB</text>
+
+  <!-- tasks table -->
+  <rect x="550" y="280" width="210" height="175" fill="white" rx="6" stroke="#00D4AA" stroke-width="2"/>
+  <rect x="550" y="280" width="210" height="25" fill="#00D4AA" rx="6"/>
+  <rect x="550" y="298" width="210" height="7" fill="#00D4AA"/>
+  <text x="655" y="298" font-family="monospace" font-size="11" fill="white" text-anchor="middle" font-weight="bold">★ tasks</text>
+  <text x="560" y="325" font-family="monospace" font-size="9" fill="#E74C3C">PK id UUID</text>
+  <text x="560" y="340" font-family="monospace" font-size="9" fill="#4285F4">FK project_id → projects</text>
+  <text x="560" y="355" font-family="monospace" font-size="9" fill="#4285F4">FK bobbetje_id → bobbetjes</text>
+  <text x="560" y="370" font-family="monospace" font-size="9" fill="#2C3E50">   title VARCHAR</text>
+  <text x="560" y="385" font-family="monospace" font-size="9" fill="#2C3E50">   status ENUM</text>
+  <text x="560" y="400" font-family="monospace" font-size="9" fill="#2C3E50">   sprint INTEGER</text>
+  <text x="560" y="415" font-family="monospace" font-size="9" fill="#2C3E50">   story_points INTEGER</text>
+  <text x="560" y="430" font-family="monospace" font-size="9" fill="#2C3E50">   output JSONB</text>
+
+  <!-- Relationship lines -->
+  <line x1="130" y1="225" x2="130" y2="250" stroke="#7F8C8D" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="230" y1="140" x2="280" y2="140" stroke="#7F8C8D" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="230" y1="340" x2="280" y2="340" stroke="#7F8C8D" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="490" y1="140" x2="550" y2="140" stroke="#7F8C8D" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="490" y1="350" x2="550" y2="350" stroke="#7F8C8D" stroke-width="1.5" stroke-dasharray="4"/>
+
+  <!-- Legend -->
+  <text x="30" y="490" font-family="monospace" font-size="9" fill="#E74C3C">PK = Primary Key</text>
+  <text x="200" y="490" font-family="monospace" font-size="9" fill="#4285F4">FK = Foreign Key</text>
+  <text x="400" y="490" font-family="monospace" font-size="9" fill="#7F8C8D">--- = Relatie</text>
+  <text x="790" y="490" font-size="10" fill="#FFD700">★</text>
+</svg>

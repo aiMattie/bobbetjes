@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#FFFCF5" rx="12"/>
+  <text x="450" y="35" font-family="monospace" font-size="18" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ TECHNISCHE ARCHITECTUUR ★</text>
+
+  <!-- Stars decoration -->
+  <text x="20" y="30" font-size="14" fill="#FFD700">★</text>
+  <text x="870" y="30" font-size="14" fill="#FF6B9D">★</text>
+  <text x="20" y="590" font-size="10" fill="#7C3AED">★</text>
+  <text x="870" y="590" font-size="10" fill="#4ECDC4">★</text>
+
+  <!-- Frontend Layer -->
+  <rect x="50" y="55" width="800" height="90" fill="#7C3AED" rx="10" opacity="0.1"/>
+  <rect x="50" y="55" width="800" height="30" fill="#7C3AED" rx="10"/>
+  <rect x="50" y="75" width="800" height="5" fill="#7C3AED"/>
+  <text x="450" y="75" font-family="monospace" font-size="13" fill="white" text-anchor="middle" font-weight="bold">★ FRONTEND (Browser) ★</text>
+
+  <rect x="70" y="95" width="140" height="40" fill="#7C3AED" rx="6"/>
+  <text x="140" y="120" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Phaser.js Game</text>
+
+  <rect x="230" y="95" width="140" height="40" fill="#FF6B9D" rx="6"/>
+  <text x="300" y="120" font-family="monospace" font-size="10" fill="white" text-anchor="middle">React UI / Chat</text>
+
+  <rect x="390" y="95" width="140" height="40" fill="#4ECDC4" rx="6"/>
+  <text x="460" y="120" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Zustand State</text>
+
+  <rect x="550" y="95" width="140" height="40" fill="#FF8C42" rx="6"/>
+  <text x="620" y="120" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Socket.IO Client</text>
+
+  <rect x="710" y="95" width="120" height="40" fill="#FFD700" rx="6"/>
+  <text x="770" y="120" font-family="monospace" font-size="10" fill="#2C3E50" text-anchor="middle">Tailwind CSS</text>
+
+  <!-- Arrow down -->
+  <polygon points="450,150 440,150 450,165 460,150" fill="#7C3AED"/>
+
+  <!-- API Gateway -->
+  <rect x="200" y="170" width="500" height="45" fill="#2C3E50" rx="8"/>
+  <text x="450" y="198" font-family="monospace" font-size="13" fill="#FFD700" text-anchor="middle">★ API GATEWAY (Next.js / Express) ★</text>
+
+  <!-- Arrow down -->
+  <polygon points="450,220 440,220 450,235 460,220" fill="#2C3E50"/>
+
+  <!-- Backend Layer -->
+  <rect x="50" y="240" width="800" height="130" fill="#00D4AA" rx="10" opacity="0.1"/>
+  <rect x="50" y="240" width="800" height="30" fill="#00D4AA" rx="10"/>
+  <rect x="50" y="260" width="800" height="5" fill="#00D4AA"/>
+  <text x="450" y="260" font-family="monospace" font-size="13" fill="white" text-anchor="middle" font-weight="bold">★ BACKEND SERVICES ★</text>
+
+  <rect x="70" y="280" width="160" height="75" fill="#00D4AA" rx="6"/>
+  <text x="150" y="300" font-family="monospace" font-size="10" fill="white" text-anchor="middle" font-weight="bold">Orchestrator</text>
+  <text x="150" y="315" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Agent Coordinator</text>
+  <text x="150" y="330" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Project Router</text>
+  <text x="150" y="345" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Decision Engine</text>
+
+  <rect x="250" y="280" width="160" height="75" fill="#7C3AED" rx="6"/>
+  <text x="330" y="300" font-family="monospace" font-size="10" fill="white" text-anchor="middle" font-weight="bold">Agent Manager</text>
+  <text x="330" y="315" font-family="monospace" font-size="9" fill="white" text-anchor="middle">LLM Router</text>
+  <text x="330" y="330" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Prompt Templates</text>
+  <text x="330" y="345" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Tool Registry</text>
+
+  <rect x="430" y="280" width="160" height="75" fill="#FF6B9D" rx="6"/>
+  <text x="510" y="300" font-family="monospace" font-size="10" fill="white" text-anchor="middle" font-weight="bold">Game Engine</text>
+  <text x="510" y="315" font-family="monospace" font-size="9" fill="white" text-anchor="middle">State Machine</text>
+  <text x="510" y="330" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Event System</text>
+  <text x="510" y="345" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Mood Calculator</text>
+
+  <rect x="610" y="280" width="220" height="75" fill="#FF8C42" rx="6"/>
+  <text x="720" y="300" font-family="monospace" font-size="10" fill="white" text-anchor="middle" font-weight="bold">Integratie Hub</text>
+  <text x="720" y="315" font-family="monospace" font-size="9" fill="white" text-anchor="middle">Webhook Manager</text>
+  <text x="720" y="330" font-family="monospace" font-size="9" fill="white" text-anchor="middle">API Connector Pool</text>
+  <text x="720" y="345" font-family="monospace" font-size="9" fill="white" text-anchor="middle">n8n / Make / Zapier</text>
+
+  <!-- Arrow down -->
+  <polygon points="450,375 440,375 450,390 460,375" fill="#00D4AA"/>
+
+  <!-- Data Layer -->
+  <rect x="50" y="395" width="800" height="90" fill="#4285F4" rx="10" opacity="0.1"/>
+  <rect x="50" y="395" width="800" height="30" fill="#4285F4" rx="10"/>
+  <rect x="50" y="415" width="800" height="5" fill="#4285F4"/>
+  <text x="450" y="415" font-family="monospace" font-size="13" fill="white" text-anchor="middle" font-weight="bold">★ DATA LAYER ★</text>
+
+  <rect x="70" y="435" width="150" height="40" fill="#4285F4" rx="6"/>
+  <text x="145" y="460" font-family="monospace" font-size="10" fill="white" text-anchor="middle">PostgreSQL</text>
+
+  <rect x="240" y="435" width="150" height="40" fill="#E74C3C" rx="6"/>
+  <text x="315" y="460" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Redis Cache</text>
+
+  <rect x="410" y="435" width="150" height="40" fill="#9B59B6" rx="6"/>
+  <text x="485" y="460" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Vector DB</text>
+
+  <rect x="580" y="435" width="120" height="40" fill="#F39C12" rx="6"/>
+  <text x="640" y="460" font-family="monospace" font-size="10" fill="white" text-anchor="middle">S3 Storage</text>
+
+  <rect x="720" y="435" width="110" height="40" fill="#2ECC71" rx="6"/>
+  <text x="775" y="460" font-family="monospace" font-size="10" fill="white" text-anchor="middle">BullMQ</text>
+
+  <!-- External Services -->
+  <rect x="50" y="500" width="800" height="85" fill="#FFD700" rx="10" opacity="0.1"/>
+  <rect x="50" y="500" width="800" height="30" fill="#FFD700" rx="10"/>
+  <rect x="50" y="520" width="800" height="5" fill="#FFD700"/>
+  <text x="450" y="520" font-family="monospace" font-size="13" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ EXTERNE SERVICES ★</text>
+
+  <rect x="70" y="540" width="110" height="35" fill="#7C3AED" rx="6"/>
+  <text x="125" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Claude API</text>
+
+  <rect x="195" y="540" width="110" height="35" fill="#10A37F" rx="6"/>
+  <text x="250" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">OpenAI API</text>
+
+  <rect x="320" y="540" width="110" height="35" fill="#4285F4" rx="6"/>
+  <text x="375" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Gemini API</text>
+
+  <rect x="445" y="540" width="100" height="35" fill="#2C3E50" rx="6"/>
+  <text x="495" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">GitHub</text>
+
+  <rect x="560" y="540" width="100" height="35" fill="#FF6B9D" rx="6"/>
+  <text x="610" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Stripe</text>
+
+  <rect x="675" y="540" width="155" height="35" fill="#FF8C42" rx="6"/>
+  <text x="752" y="562" font-family="monospace" font-size="10" fill="white" text-anchor="middle">Webhook Targets</text>
+</svg>

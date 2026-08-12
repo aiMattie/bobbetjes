@@ -1,0 +1,69 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files — never commit real config; the template is the exception
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/app/generated/prisma
+
+# test results
+/test-results/
+/playwright-report/
+.playwright-mcp/
+
+# Project docs (user data)
+data/projects/
+
+# Cloned repositories (GitHub mode scratch space)
+/tmp-repos/
+
+# Machine-specific Docker overrides
+docker-compose.override.yml
+
+# Enrichment data (runtime generated, except structure)
+data/enrichment/**
+!data/enrichment/.gitkeep
+/.cf-stash
+
+# Local AI agent config — machine specific, not part of the project
+.claude/
+.mcp.json
+.codex
+.playwright-mcp/

@@ -1,0 +1,47 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  /* Bobbetjes Color Palette */
+  --background: #FFFCF5;
+  --foreground: #1a1a2e;
+
+  --bobbetjes-paars: #7C3AED;
+  --bobbetjes-roze: #FF6B9D;
+  --bobbetjes-geel: #FBBF24;
+  --bobbetjes-groen: #34D399;
+  --bobbetjes-blauw: #60A5FA;
+  --bobbetjes-oranje: #FB923C;
+  --bobbetjes-rood: #F87171;
+  --bobbetjes-wit: #FFFCF5;
+  --bobbetjes-donker: #1a1a2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Bobbetjes brand colors */
+  --color-paars: var(--bobbetjes-paars);
+  --color-roze: var(--bobbetjes-roze);
+  --color-geel: var(--bobbetjes-geel);
+  --color-groen: var(--bobbetjes-groen);
+  --color-blauw: var(--bobbetjes-blauw);
+  --color-oranje: var(--bobbetjes-oranje);
+  --color-rood: var(--bobbetjes-rood);
+  --color-wit: var(--bobbetjes-wit);
+  --color-donker: var(--bobbetjes-donker);
+
+  /* Fonts */
+  --font-title: "Orbitron", sans-serif;
+  --font-game: "Chakra Petch", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", sans-serif;
+}

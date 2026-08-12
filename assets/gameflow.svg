@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450">
+  <rect width="900" height="450" fill="#FFFCF5" rx="12"/>
+  <text x="450" y="32" font-family="monospace" font-size="16" fill="#2C3E50" text-anchor="middle" font-weight="bold">★ PROJECT FLOW ★</text>
+  <text x="15" y="25" font-size="12" fill="#FFD700">★</text>
+  <text x="880" y="25" font-size="12" fill="#FF6B9D">★</text>
+
+  <!-- Step 1: Klant -->
+  <rect x="20" y="55" width="100" height="80" fill="#FFD700" rx="10"/>
+  <text x="70" y="85" font-family="monospace" font-size="24" text-anchor="middle">👤</text>
+  <text x="70" y="110" font-family="monospace" font-size="9" fill="#2C3E50" text-anchor="middle" font-weight="bold">KLANT</text>
+  <text x="70" y="125" font-family="monospace" font-size="8" fill="#2C3E50" text-anchor="middle">komt binnen</text>
+
+  <text x="135" y="95" font-family="monospace" font-size="16" fill="#FFD700">→</text>
+
+  <!-- Step 2: Sales -->
+  <rect x="155" y="55" width="100" height="80" fill="#FF6B9D" rx="10"/>
+  <text x="205" y="85" font-family="monospace" font-size="24" text-anchor="middle">💬</text>
+  <text x="205" y="110" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">SALES</text>
+  <text x="205" y="125" font-family="monospace" font-size="8" fill="white" text-anchor="middle">chatbot intake</text>
+
+  <text x="270" y="95" font-family="monospace" font-size="16" fill="#FF6B9D">→</text>
+
+  <!-- Step 3: Product Owner -->
+  <rect x="290" y="55" width="100" height="80" fill="#7C3AED" rx="10"/>
+  <text x="340" y="85" font-family="monospace" font-size="24" text-anchor="middle">📋</text>
+  <text x="340" y="110" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">PRODUCT</text>
+  <text x="340" y="125" font-family="monospace" font-size="8" fill="white" text-anchor="middle">user stories</text>
+
+  <text x="405" y="95" font-family="monospace" font-size="16" fill="#7C3AED">→</text>
+
+  <!-- Step 4: Scrum -->
+  <rect x="425" y="55" width="100" height="80" fill="#4ECDC4" rx="10"/>
+  <text x="475" y="85" font-family="monospace" font-size="24" text-anchor="middle">📊</text>
+  <text x="475" y="110" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">SCRUM</text>
+  <text x="475" y="125" font-family="monospace" font-size="8" fill="white" text-anchor="middle">sprint planning</text>
+
+  <text x="540" y="95" font-family="monospace" font-size="16" fill="#4ECDC4">→</text>
+
+  <!-- Step 5: Design -->
+  <rect x="560" y="55" width="100" height="80" fill="#FF8C42" rx="10"/>
+  <text x="610" y="85" font-family="monospace" font-size="24" text-anchor="middle">🎨</text>
+  <text x="610" y="110" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">DESIGN</text>
+  <text x="610" y="125" font-family="monospace" font-size="8" fill="white" text-anchor="middle">wireframes</text>
+
+  <text x="675" y="95" font-family="monospace" font-size="16" fill="#FF8C42">→</text>
+
+  <!-- Step 6: Dev -->
+  <rect x="695" y="55" width="100" height="80" fill="#00D4AA" rx="10"/>
+  <text x="745" y="85" font-family="monospace" font-size="24" text-anchor="middle">💻</text>
+  <text x="745" y="110" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">DEVELOPERS</text>
+  <text x="745" y="125" font-family="monospace" font-size="8" fill="white" text-anchor="middle">code schrijven</text>
+
+  <!-- Arrow going down from Dev -->
+  <line x1="745" y1="140" x2="745" y2="175" stroke="#00D4AA" stroke-width="2"/>
+  <polygon points="745,180 739,170 751,170" fill="#00D4AA"/>
+
+  <!-- Bottom row: right to left -->
+  <!-- Step 7: QA -->
+  <rect x="695" y="185" width="100" height="80" fill="#E74C3C" rx="10"/>
+  <text x="745" y="215" font-family="monospace" font-size="24" text-anchor="middle">🔍</text>
+  <text x="745" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">QA / TEST</text>
+  <text x="745" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">bugs vinden</text>
+
+  <text x="670" y="225" font-family="monospace" font-size="16" fill="#E74C3C">←</text>
+
+  <!-- Step 8: DevOps -->
+  <rect x="560" y="185" width="100" height="80" fill="#2C3E50" rx="10"/>
+  <text x="610" y="215" font-family="monospace" font-size="24" text-anchor="middle">🚀</text>
+  <text x="610" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">DEVOPS</text>
+  <text x="610" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">deploy</text>
+
+  <text x="535" y="225" font-family="monospace" font-size="16" fill="#2C3E50">←</text>
+
+  <!-- Step 9: Marketing -->
+  <rect x="425" y="185" width="100" height="80" fill="#9B59B6" rx="10"/>
+  <text x="475" y="215" font-family="monospace" font-size="24" text-anchor="middle">📢</text>
+  <text x="475" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">MARKETING</text>
+  <text x="475" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">promotie</text>
+
+  <text x="400" y="225" font-family="monospace" font-size="16" fill="#9B59B6">←</text>
+
+  <!-- Step 10: Finance -->
+  <rect x="290" y="185" width="100" height="80" fill="#F39C12" rx="10"/>
+  <text x="340" y="215" font-family="monospace" font-size="24" text-anchor="middle">💰</text>
+  <text x="340" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">FINANCE</text>
+  <text x="340" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">facturatie</text>
+
+  <text x="265" y="225" font-family="monospace" font-size="16" fill="#F39C12">←</text>
+
+  <!-- Step 11: Support -->
+  <rect x="155" y="185" width="100" height="80" fill="#3498DB" rx="10"/>
+  <text x="205" y="215" font-family="monospace" font-size="24" text-anchor="middle">🎧</text>
+  <text x="205" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">SUPPORT</text>
+  <text x="205" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">nazorg</text>
+
+  <text x="130" y="225" font-family="monospace" font-size="16" fill="#3498DB">←</text>
+
+  <!-- Step 12: Done -->
+  <rect x="20" y="185" width="100" height="80" fill="#2ECC71" rx="10"/>
+  <text x="70" y="215" font-family="monospace" font-size="24" text-anchor="middle">⭐</text>
+  <text x="70" y="240" font-family="monospace" font-size="9" fill="white" text-anchor="middle" font-weight="bold">OPGELEVERD</text>
+  <text x="70" y="255" font-family="monospace" font-size="8" fill="white" text-anchor="middle">★ klaar! ★</text>
+
+  <!-- Director interaction box -->
+  <rect x="50" y="300" width="800" height="130" fill="#7C3AED" rx="10" opacity="0.08"/>
+  <rect x="50" y="300" width="800" height="30" fill="#7C3AED" rx="8"/>
+  <rect x="50" y="320" width="800" height="5" fill="#7C3AED"/>
+  <text x="450" y="320" font-family="monospace" font-size="12" fill="white" text-anchor="middle" font-weight="bold">★ DIRECTEURSINTERACTIE (altijd beschikbaar) ★</text>
+
+  <rect x="70" y="340" width="170" height="75" fill="white" rx="6" stroke="#7C3AED" stroke-width="2"/>
+  <text x="155" y="360" font-family="monospace" font-size="10" fill="#7C3AED" text-anchor="middle" font-weight="bold">Beslissings Chat</text>
+  <text x="155" y="375" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"Developers weten niet"</text>
+  <text x="155" y="387" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"welk framework."</text>
+  <text x="155" y="402" font-family="monospace" font-size="8" fill="#FF6B9D" text-anchor="middle">→ Kies: React / Vue / Svelte</text>
+
+  <rect x="260" y="340" width="170" height="75" fill="white" rx="6" stroke="#FF6B9D" stroke-width="2"/>
+  <text x="345" y="360" font-family="monospace" font-size="10" fill="#FF6B9D" text-anchor="middle" font-weight="bold">Finance Alert</text>
+  <text x="345" y="375" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"Budget is 80%"</text>
+  <text x="345" y="387" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"verbruikt."</text>
+  <text x="345" y="402" font-family="monospace" font-size="8" fill="#F39C12" text-anchor="middle">→ Meer budget / Bezuinigen</text>
+
+  <rect x="450" y="340" width="170" height="75" fill="white" rx="6" stroke="#4ECDC4" stroke-width="2"/>
+  <text x="535" y="360" font-family="monospace" font-size="10" fill="#4ECDC4" text-anchor="middle" font-weight="bold">Standup Report</text>
+  <text x="535" y="375" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"Sprint 3: 8/12 taken"</text>
+  <text x="535" y="387" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"klaar. 2 geblokkeerd."</text>
+  <text x="535" y="402" font-family="monospace" font-size="8" fill="#00D4AA" text-anchor="middle">→ Bekijk details</text>
+
+  <rect x="640" y="340" width="190" height="75" fill="white" rx="6" stroke="#FF8C42" stroke-width="2"/>
+  <text x="735" y="360" font-family="monospace" font-size="10" fill="#FF8C42" text-anchor="middle" font-weight="bold">Event!</text>
+  <text x="735" y="375" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"Server uitgevallen!"</text>
+  <text x="735" y="387" font-family="monospace" font-size="8" fill="#7F8C8D" text-anchor="middle">"DevOps heeft hulp nodig."</text>
+  <text x="735" y="402" font-family="monospace" font-size="8" fill="#E74C3C" text-anchor="middle">→ Prioriteit / Extra bobbetje</text>
+</svg>
