@@ -66,6 +66,14 @@ Be aware of these before exposing an instance to the internet:
 - **Static exports cannot send headers.** `next.config.ts` sets the security
   headers for the server build; the Cloudflare Pages export relies on
   `public/_headers`. Any other static host must apply the same headers itself.
+- **The LLM proxy exists twice.** `app/api/llm/proxy/route.ts` serves the server
+  build and `functions/api/llm/proxy.ts` the Cloudflare Pages build. They carry
+  the same guards; a change to one must be mirrored, or the static deployment
+  quietly becomes the weaker of the two. Both are type-checked by
+  `npm run typecheck`.
+- **The Pages Function cannot rate limit itself.** Its isolates are short-lived,
+  so an in-memory counter means nothing. A Cloudflare rate limiting rule on
+  `/api/llm/proxy` is part of that deployment, not an optional extra.
 
 ## Deployment checklist
 

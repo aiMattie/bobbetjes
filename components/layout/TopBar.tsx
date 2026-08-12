@@ -77,12 +77,14 @@ export default function TopBar({
             <span className="rounded-[8px] border-2 border-oranje/30 bg-oranje/10 px-2 py-0.5 font-[family-name:var(--font-game)] text-lg text-oranje">
               Gast
             </span>
-            <button
-              onClick={() => router.push('/login')}
-              className="font-[family-name:var(--font-game)] text-lg text-paars hover:text-roze underline cursor-pointer"
-            >
-              Inloggen om op te slaan
-            </button>
+            {process.env.NEXT_PUBLIC_GUEST_ONLY !== 'true' && (
+              <button
+                onClick={() => router.push('/login')}
+                className="font-[family-name:var(--font-game)] text-lg text-paars hover:text-roze underline cursor-pointer"
+              >
+                Inloggen om op te slaan
+              </button>
+            )}
           </div>
         )}
 

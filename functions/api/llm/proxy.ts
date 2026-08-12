@@ -1,9 +1,112 @@
-// Cloudflare Pages Function — slim LLM CORS proxy for the public (static)
-// bobbetjes.nl build. The visitor brings their own API key (stored in the
-// browser); this only forwards the request to the provider so the browser
-// doesn't hit provider CORS. Unlike app/api/llm/proxy/route.ts it has NO database
-// logging, NO auth, and NO CLI/OAuth profile fallback — those belong to the
-// private host version. Pure fetch → runs on the edge.
+// Cloudflare Pages Function — LLM CORS proxy for the static build.
+//
+// The visitor brings their own API key (stored in the browser); this forwards
+// the request to the provider so the browser doesn't hit provider CORS. It
+// stores nothing: no database, no logging, no key retention.
+//
+// This is the second implementation of the proxy — app/api/llm/proxy/route.ts
+// serves the server build. The guards below mirror that route on purpose; a
+// change to one belongs in the other, or the static deployment silently
+// becomes the weaker of the two.
+//
+// Rate limiting is NOT done here. Pages Functions run in short-lived isolates,
+// so an in-memory counter would be trivially bypassed. Configure a Cloudflare
+// rate limiting rule on /api/llm/proxy instead — see SECURITY.md.
+
+interface Env {
+  /** Comma-separated origins allowed for the local-model provider. Empty = off. */
+  ALLOWED_LOCAL_LLM_ORIGINS?: string;
+}
+
+const MAX_BODY_BYTES = 512 * 1024;
+const MAX_MESSAGES = 100;
+const MAX_MESSAGE_CHARS = 100_000;
+const MAX_OUTPUT_TOKENS = 8192;
+const PROVIDERS = ['claude', 'openai', 'gemini', 'grok', 'ollama'] as const;
+
+/**
+ * Rejects cross-site callers. Without this the endpoint is an open relay that
+ * any page on the internet can drive.
+ */
+function sameOrigin(request: Request): boolean {
+  const host = request.headers.get('host');
+  if (!host) return false;
+  const candidate = request.headers.get('origin') ?? request.headers.get('referer');
+  if (!candidate) return false;
+  try {
+    return new URL(candidate).host === host;
+  } catch {
+    return false;
+  }
+}
+
+/** Shape check. Anything unexpected is refused rather than passed on. */
+function validate(body: unknown): { ok: true; value: ProviderRequest } | { ok: false; error: string } {
+  if (typeof body !== 'object' || body === null) return { ok: false, error: 'Ongeldig verzoek' };
+  const b = body as Record<string, unknown>;
+
+  if (typeof b.provider !== 'string' || !PROVIDERS.includes(b.provider as never)) {
+    return { ok: false, error: 'Onbekende provider' };
+  }
+  if (typeof b.apiKey !== 'string' || !b.apiKey || b.apiKey.length > 4096) {
+    return { ok: false, error: 'apiKey ontbreekt' };
+  }
+  if (!Array.isArray(b.messages) || b.messages.length === 0 || b.messages.length > MAX_MESSAGES) {
+    return { ok: false, error: 'messages ontbreekt of is te lang' };
+  }
+  for (const m of b.messages) {
+    if (
+      typeof m !== 'object' || m === null ||
+      typeof (m as Record<string, unknown>).role !== 'string' ||
+      typeof (m as Record<string, unknown>).content !== 'string' ||
+      ((m as Record<string, unknown>).content as string).length > MAX_MESSAGE_CHARS
+    ) {
+      return { ok: false, error: 'Ongeldig bericht' };
+    }
+  }
+  if (b.systemPrompt !== undefined &&
+      (typeof b.systemPrompt !== 'string' || b.systemPrompt.length > MAX_MESSAGE_CHARS)) {
+    return { ok: false, error: 'Ongeldige systemPrompt' };
+  }
+  if (b.model !== undefined && (typeof b.model !== 'string' || b.model.length > 200)) {
+    return { ok: false, error: 'Ongeldig model' };
+  }
+  if (b.temperature !== undefined &&
+      (typeof b.temperature !== 'number' || b.temperature < 0 || b.temperature > 2)) {
+    return { ok: false, error: 'Ongeldige temperature' };
+  }
+  if (b.maxTokens !== undefined &&
+      (typeof b.maxTokens !== 'number' || b.maxTokens < 1 || b.maxTokens > MAX_OUTPUT_TOKENS)) {
+    return { ok: false, error: 'Ongeldige maxTokens' };
+  }
+
+  return { ok: true, value: b as unknown as ProviderRequest };
+}
+
+/**
+ * For the local-model provider the caller supplies a base URL, so the worker
+ * would fetch whatever host they name. Only origins the operator listed are
+ * accepted, and the list is empty by default.
+ */
+function localOriginAllowed(baseUrl: string, allowed: string | undefined): boolean {
+  const list = (allowed ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (list.length === 0) return false;
+  let url: URL;
+  try {
+    url = new URL(baseUrl);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
+  if (url.username || url.password) return false;
+  return list.some((entry) => {
+    try {
+      return new URL(entry).origin === url.origin;
+    } catch {
+      return false;
+    }
+  });
+}
 
 interface ProviderRequest {
   provider: 'claude' | 'openai' | 'gemini' | 'grok' | 'ollama';
@@ -163,17 +266,34 @@ async function callProvider(b: ProviderRequest): Promise<ProviderResult> {
   }
 }
 
-export const onRequestPost: PagesFunction = async (ctx) => {
-  let body: ProviderRequest;
+export const onRequestPost: PagesFunction<Env> = async (ctx) => {
+  if (!sameOrigin(ctx.request)) {
+    return json({ error: 'Forbidden' }, 403);
+  }
+
+  const raw = await ctx.request.text();
+  if (raw.length > MAX_BODY_BYTES) {
+    return json({ error: 'Verzoek te groot' }, 413);
+  }
+
+  let parsed: unknown;
   try {
-    body = (await ctx.request.json()) as ProviderRequest;
+    parsed = JSON.parse(raw);
   } catch {
     return json({ error: 'Ongeldige JSON' }, 400);
   }
-  if (!body.provider || !body.apiKey || body.apiKey === 'oauth' || !body.messages) {
-    // The public build has no CLI/OAuth fallback — a real key is required.
-    return json({ error: 'Verplichte velden: provider, apiKey, messages' }, 400);
+
+  const checked = validate(parsed);
+  if (!checked.ok) {
+    return json({ error: checked.error }, 400);
   }
+  const body = checked.value;
+
+  if (body.provider === 'ollama' &&
+      !localOriginAllowed(body.apiKey, ctx.env.ALLOWED_LOCAL_LLM_ORIGINS)) {
+    return json({ error: 'Local LLM origin not allow-listed' }, 403);
+  }
+
   const startTime = Date.now();
   try {
     const result = await callProvider(body);

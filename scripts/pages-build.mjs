@@ -23,7 +23,8 @@ const STASH = join(root, '.cf-stash');
 const MOVE = [
   'middleware.ts',
   'app/api',
-  'app/watch', // server-rendered, token-gated live-follow page
+  'app/admin', // operator UI; it only talks to server routes that do not exist here
+  'app/(auth)', // login/register; no auth backend in the static build
   'app/(game)/kantoor/[...slug]', // deep-link handler; needs server projects (logged-in feature)
 ];
 
@@ -58,7 +59,14 @@ stash();
 try {
   const res = spawnSync('npx', ['next', 'build'], {
     stdio: 'inherit',
-    env: { ...process.env, CF_PAGES: process.env.CF_PAGES || '1' },
+    env: {
+      ...process.env,
+      CF_PAGES: process.env.CF_PAGES || '1',
+      // This build has no server: guest mode is the only mode it can offer.
+      NEXT_PUBLIC_GUEST_ONLY: 'true',
+      NEXT_PUBLIC_REQUIRE_LOGIN: 'false',
+      NEXT_PUBLIC_ALLOW_REGISTRATION: 'false',
+    },
   });
   process.exitCode = res.status ?? 1;
 } finally {

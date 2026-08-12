@@ -42,6 +42,13 @@ jobs:
           JWT_SECRET: build-only-secret-not-used-at-runtime-000000
           NEXTAUTH_URL: http://localhost:3037
 
+      # The Cloudflare Pages export takes a different path through the app
+      # (server routes moved aside), so a green server build says nothing
+      # about it. Build both.
+      - run: npm run pages:build
+        env:
+          CF_PAGES: '1'
+
   audit:
     runs-on: ubuntu-latest
     steps:

@@ -73,6 +73,33 @@ Browser (game + API key)
 Longer notes live in [`docs/`](docs/); `CLAUDE.md` is the orientation file for
 AI coding agents working on this repo.
 
+## Deploying
+
+**Cloudflare Pages** (what bobbetjes.nl runs on) serves the guest-only build: a
+static export plus two Pages Functions.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run pages:build` |
+| Output directory | `out` |
+| Environment variable | `NPM_FLAGS=--legacy-peer-deps` |
+
+`scripts/pages-build.mjs` moves the server-only trees (`app/api`, `app/admin`,
+`app/(auth)`, `middleware.ts`) aside for the export and restores them
+afterwards, so the published site cannot expose routes it has no backend for.
+Accounts, persistence and GitHub mode are unavailable there by design — the two
+Pages Functions in `functions/` cover the LLM proxy and the shared prompts.
+
+Optional Pages variables: `ALLOWED_LOCAL_LLM_ORIGINS` (off by default),
+`BRAIN_URL` and `BRAIN_API_TOKEN` (shared prompt store).
+
+Security headers come from `public/_headers`, which the export copies into
+`out/`. **Add a Cloudflare rate limiting rule on `/api/llm/proxy`** — Pages
+Functions run in short-lived isolates, so the proxy cannot rate limit itself.
+
+Any Node host runs the full version: `npm run build && npm start`, with the
+environment from `.env.example`.
+
 ## Commands
 
 | Command | What it does |
@@ -80,7 +107,7 @@ AI coding agents working on this repo.
 | `npm run dev` | Dev server on :3037 |
 | `npm run build` | Production build |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | Types for the app and the Pages Functions |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | End-to-end tests (Playwright, needs a running app) |
 | `npm run db:up` / `db:down` | Postgres container |

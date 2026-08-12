@@ -6,6 +6,9 @@ import { initGuestState, loadGameState, setAuthMode } from '@/lib/localGameState
 
 const requireLogin = process.env.NEXT_PUBLIC_REQUIRE_LOGIN === 'true';
 const allowRegistration = process.env.NEXT_PUBLIC_ALLOW_REGISTRATION === 'true';
+// The static export ships without the auth routes, so the entry points to them
+// are hidden rather than left to 404.
+const guestOnly = process.env.NEXT_PUBLIC_GUEST_ONLY === 'true';
 
 export default function Home() {
   const router = useRouter();
@@ -71,16 +74,18 @@ export default function Home() {
             </PixelButton>
           )}
 
-          <PixelButton
-            variant={requireLogin ? 'primary' : 'secondary'}
-            size={requireLogin ? 'lg' : 'md'}
-            onClick={() => router.push('/login')}
-            className="w-full"
-          >
-            {requireLogin ? '★ Inloggen ★' : 'Inloggen'}
-          </PixelButton>
+          {!guestOnly && (
+            <PixelButton
+              variant={requireLogin ? 'primary' : 'secondary'}
+              size={requireLogin ? 'lg' : 'md'}
+              onClick={() => router.push('/login')}
+              className="w-full"
+            >
+              {requireLogin ? '★ Inloggen ★' : 'Inloggen'}
+            </PixelButton>
+          )}
 
-          {requireLogin && allowRegistration && (
+          {!guestOnly && requireLogin && allowRegistration && (
             <PixelButton
               variant="secondary"
               size="md"
