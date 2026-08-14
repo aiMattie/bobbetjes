@@ -388,6 +388,13 @@ export async function createRepo(
   /** Private by default: a repo can always be opened up later, not closed. */
   isPrivate = true,
 ): Promise<CreateRepoResult> {
+  if (!GH_NAME.test(name)) {
+    throw new Error('Invalid repository name');
+  }
+  if (org !== undefined && !GH_NAME.test(org)) {
+    throw new Error('Invalid organisation name');
+  }
+
   const endpoint = org
     ? `https://api.github.com/orgs/${org}/repos`
     : 'https://api.github.com/user/repos';
