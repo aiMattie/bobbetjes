@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { commitAndPush, createPullRequest } from '@/lib/github';
+import { commitAndPush, createPullRequest, GH_NAME } from '@/lib/github';
 import { getGitHubToken } from '@/lib/github.auth';
 import { verifySameOrigin } from '@/lib/security';
 
@@ -50,6 +50,11 @@ export async function POST(request: NextRequest) {
       { error: 'Verplichte velden ontbreken: projectId, clonePath, owner, repo, title' },
       { status: 400 },
     );
+  }
+
+  const isValidBranch = (b: string) => /^[A-Za-z0-9._/-]{1,255}$/.test(b) && !b.includes('..');
+  if (!GH_NAME.test(owner) || !GH_NAME.test(repo) || !isValidBranch(baseBranch)) {
+    return NextResponse.json({ error: 'Ongeldige owner, repo of baseBranch' }, { status: 400 });
   }
 
   // Generate branch name: bobbetjes/{first 8 chars of projectId}-{slugified title max 30 chars}

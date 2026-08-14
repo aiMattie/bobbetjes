@@ -21,7 +21,7 @@ const GIT_USER_NAME = process.env.GIT_COMMIT_NAME ?? 'Bobbetjes Bot';
 const GIT_USER_EMAIL = process.env.GIT_COMMIT_EMAIL ?? 'bobbetjes-bot@users.noreply.github.com';
 
 /** GitHub owner/repo charset. Excludes path separators, '..' and shell-ish input. */
-const GH_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
+export const GH_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
 
 /**
  * HTTPS remote for a repo. When a token is supplied it is embedded for

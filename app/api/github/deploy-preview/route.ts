@@ -1,17 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireGitHubAccess } from '@/lib/github.auth';
+import { GH_NAME } from '@/lib/github';
+
+const SHA_RE = /^[0-9a-f]{7,40}$/i;
 
 export async function GET(request: NextRequest) {
+  const access = await requireGitHubAccess(request, 'repo-deploy-preview', 30);
+  if ('error' in access) return access.error;
+
   const owner = request.nextUrl.searchParams.get('owner');
   const repo = request.nextUrl.searchParams.get('repo');
   const sha = request.nextUrl.searchParams.get('sha');
 
-  if (!owner || !repo || !sha) {
+  if (
+    !owner || !repo || !sha ||
+    !GH_NAME.test(owner) || !GH_NAME.test(repo) || !SHA_RE.test(sha)
+  ) {
     return NextResponse.json({ error: 'owner, repo, and sha required' }, { status: 400 });
   }
 
-  const token = process.env.GITHUB_TOKEN ?? null;
-  const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (token) headers.Authorization = `Bearer ${token}`;
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    Authorization: `Bearer ${access.token}`,
+  };
 
   try {
     const deploymentsRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/deployments?sha=${sha}&per_page=5`, { headers });
